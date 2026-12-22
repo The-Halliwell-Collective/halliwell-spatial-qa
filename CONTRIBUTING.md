@@ -1,6 +1,6 @@
-# Contributing
+# Contributing to Halliwell Spatial QA
 
-This is a local preview. External submissions are on hold until a license and contribution channel are approved.
+Halliwell Collective is reviewing v0.1.0. External contributions are closed during this review.
 
 For review, start with a minimal scene made of primitives. Include the Godot version, expected rule, observed result and units. Replace private identifiers with neutral labels. Use the [private reporting guidance](SECURITY.md) for security issues.
 

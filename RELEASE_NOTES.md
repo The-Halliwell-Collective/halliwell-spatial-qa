@@ -1,6 +1,10 @@
-# 0.1.0 · Proposed first release
+# Halliwell Spatial QA v0.1.0
 
-This local preview introduces a single-file Godot 4 inspector for placement review.
+**Publisher** Halliwell Collective · **Developer** The Duke of Shangri-La
+
+## First release candidate
+
+The inspector is a single GDScript file. It checks selected objects and returns a dictionary you can serialize to JSON.
 
 - Detect obstructed doorway approaches on both faces using live physics bodies, layer masks and explicit exclusions.
 - Compare rotated boxes and reserved clearances. Report penetration in metres.
@@ -11,4 +15,6 @@ Godot 4.8 stable is the minimum supported version for this preview. On macOS, th
 
 The toolkit requires explicit registration. It does not infer routes, inspect exact mesh surfaces or certify accessibility. See the [measurement limits](README.md#read-the-report) before using the results as a build check.
 
-Unpublished. License approval is pending.
+[Reproduce the five findings](README.md#try-the-workshop) · [Security reporting](SECURITY.md)
+
+Local release candidate. No distribution license has been applied.

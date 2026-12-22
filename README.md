@@ -1,31 +1,48 @@
 # Halliwell Spatial QA
 
-Find blocked door approaches, overlapping props and misplaced equipment in Godot 4 scenes. Register only the objects and clearances you want checked. A single GDScript returns measurements and object IDs in a JSON-ready dictionary.
+**v0.1.0** · **Publisher** Halliwell Collective · **Developer** The Duke of Shangri-La
 
-**Local preview · 0.1.0 proposed**
+Check a Godot 4 scene for blocked doorways, overlapping props and misplaced equipment. Register the objects and clearances that matter to you. The inspector returns object IDs, measurements in metres and coverage counts in a JSON-ready dictionary.
 
-**This preview supports Godot 4.8 stable at minimum.** The windowed workshop and headless suite were verified on macOS. Earlier releases are untested. No plugin activation, network access, account, model or external asset is required.
+| Original · 5 findings | Corrected · 0 findings |
+| --- | --- |
+| [![A crate blocks the entry, a parcel overlaps the bin and aisle, and two devices sit at the wrong heights.](docs/images/defective.png)](docs/images/defective.png) | [![The entry and aisle are clear, the boxes are separate and both devices rest on the bench.](docs/images/corrected.png)](docs/images/corrected.png) |
+
+Both views use the same camera. Select an image for a full-size view.
 
 ## Try the workshop
 
-Open `project.godot` and press **F5**. Press **Space** to switch between the original and corrected layouts. You can also run both layouts from the project root with Godot on your PATH.
+The minimum supported version is **Godot 4.8 stable**. The workshop was verified on macOS with this version. No plugin activation, external assets, network connection or account is needed.
+
+1. Extract the entire project if you received an archive. In Godot’s Project Manager, select **Import** and choose the root `project.godot`.
+2. Open the project and click **Run Project** (the play triangle). The workshop is built at runtime, so the editor can show an empty grid before you start it.
+3. Click inside the running workshop and press **Space**. The count should change from **5** to **0**. Press **Space** again to restore the original five findings. The Output panel shows a JSON report for each check.
+
+| Original finding | How the corrected layout clears it |
+| --- | --- |
+| `doorway.obstructed` | Move the crate clear of the entry’s +Z approach. |
+| `keepout.blocked` | Move the parcel out of the teal aisle, where it intrudes 45 cm. |
+| `solid.intersection` | The same move clears a 15 cm overlap with the bin. |
+| `support.embedded` | Raise the meter 8 cm to the bench surface. |
+| `support.floating` | Lower the radio 33 cm to the bench surface. |
+
+The crate is a physics body. The five registered solids are the bench, meter, radio, bin and parcel. The teal strip marks one reserved volume.
+
+### Reproduce from a terminal
+
+Run these commands in the directory containing `project.godot`. The first command checks that the Godot executable is on your PATH.
 
 ```sh
+godot --version
 godot --headless --no-header --path .
 godot --headless --no-header --path . -- --fixed
 ```
 
-The first command prints five findings. The second repeats the checks with an empty findings array. Both layouts are successful demonstrations and exit with status zero.
+The two runs print one JSON object each. Keep the standalone `--` before `--fixed` so Godot passes the option to the demo. Both runs exit with status zero, even when the demo detects defects. Compare the `findings` arrays and check that both runs cover the same objects. The corrected report should contain the following values.
 
-| Original layout | Report |
-| --- | --- |
-| Crate on the entry's positive Z side | `doorway.obstructed` |
-| Parcel intrudes into the aisle | `keepout.blocked` |
-| Parcel overlaps the bin by 15 cm | `solid.intersection` |
-| Meter sits 8 cm inside the bench | `support.embedded` |
-| Radio floats 33 cm above it | `support.floating` |
-
-The crate is a physics body. The other five objects use registered mesh bounds. The teal aisle marks a reserved volume.
+```json
+{"checked":{"contacts":2,"door_faces":2,"keepouts":1,"solids":5},"findings":[]}
+```
 
 ## Inspect your scene
 
@@ -46,7 +63,7 @@ func _physics_process(_delta: float) -> void:
     print(JSON.stringify(report))
 ```
 
-Register solids with unique, nonblank IDs. Create a fresh inspector after objects move. For a static box-only check, omit the doorway and call `qa.inspect()` without a physics space.
+Register solids with unique, nonblank IDs. Create a fresh inspector after objects move. To reproduce a floating device with the example above, give both meshes a 1 m BoxMesh, place the bench at the origin and set the radio’s position to `(0, 1.2, 0)`. Expect `support.floating` with `gap_m` of 0.20. For a static box-only check, omit the doorway and call `qa.inspect()` without a physics space.
 
 | Method | Input and behaviour |
 | --- | --- |
@@ -77,8 +94,8 @@ godot --headless --path . --script tests/run.gd
 
 Expect `Spatial QA: 10/10 passed` and exit code zero. A failed check returns one. The suite also exercises the workshop's layout switch.
 
-[Contribution guide](CONTRIBUTING.md) · [Security reporting](SECURITY.md) · [Proposed release notes](RELEASE_NOTES.md)
+[Contribution guide](CONTRIBUTING.md) · [Security reporting](SECURITY.md) · [Release notes](RELEASE_NOTES.md)
 
 ## Release status
 
-This preview has no distribution license. Publication and licensing are pending approval. [Godot](https://godotengine.org/license/) is installed separately and is not bundled.
+This is a local release candidate. No distribution license has been applied. [Godot](https://godotengine.org/license/) is installed separately and is not bundled.
