@@ -1,0 +1,6 @@
+.godot/
+.DS_Store
+*.log
+.env
+.env.*
+reports/

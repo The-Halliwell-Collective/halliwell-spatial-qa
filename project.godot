@@ -1,0 +1,13 @@
+config_version=5
+
+[application]
+config/name="Halliwell Spatial QA"
+run/main_scene="res://demo/workshop.tscn"
+
+[display]
+window/size/viewport_width=1000
+window/size/viewport_height=680
+window/stretch/mode="canvas_items"
+
+[rendering]
+renderer/rendering_method="gl_compatibility"
