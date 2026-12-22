@@ -38,7 +38,7 @@ func _ready() -> void:
 	meter = _block(Vector3.ZERO, Vector3(0.68, 0.5, 0.62), ALERT)
 	radio = _block(Vector3.ZERO, Vector3(0.8, 0.58, 0.62), ALERT)
 	parcel = _block(Vector3.ZERO, Vector3(0.92, 0.68, 0.88), ALERT)
-	bin = _block(Vector3(1.78, 0.52, 1.08), Vector3(1.02, 1.04, 0.94), INK)
+	bin = _block(Vector3(1.78, 0.52, 1.08), Vector3(1.02, 1.04, 0.94), Color("889fca"))
 	_place()
 
 
@@ -106,12 +106,13 @@ func _view() -> void:
 	camera.environment.background_color = Color("0b1521")
 	camera.environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	camera.environment.ambient_light_color = Color("b8d3eb")
-	camera.environment.ambient_light_energy = 0.55
+	camera.environment.ambient_light_energy = 0.4
 	add_child(camera)
 	camera.look_at_from_position(Vector3(5, 8, 12), Vector3(0, 0.6, 0))
 	camera.translate_object_local(Vector3(2.03, 0, 0))
 	var sun := DirectionalLight3D.new()
 	sun.rotation_degrees = Vector3(-55, -32, 0)
+	sun.light_energy = 0.55
 	sun.shadow_enabled = true
 	add_child(sun)
 	_label("HALLIWELL    /    SPATIAL QA", 40, 30, 14, MINT)

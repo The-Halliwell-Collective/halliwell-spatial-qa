@@ -3,7 +3,8 @@
 Find blocked door approaches, overlapping props and misplaced equipment in Godot 4 scenes. Register only the objects and clearances you want checked. A single GDScript returns measurements and object IDs in a JSON-ready dictionary.
 
 **Local preview · 0.1.0 proposed**
-Tested with Godot 4.8 stable. Other 4.x versions are unverified. No plugin activation, network access, account, model or external asset is required.
+
+**This preview supports Godot 4.8 stable at minimum.** The windowed workshop and headless suite were verified on macOS. Earlier releases are untested. No plugin activation, network access, account, model or external asset is required.
 
 ## Try the workshop
 
